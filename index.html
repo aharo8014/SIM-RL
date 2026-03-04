@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulador de Presupuesto de Caja</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Simulador Financiero</p>
+        <h1>Presupuesto de Caja y Escenarios de Liquidez</h1>
+        <p>
+          Evalúa cómo cada decisión operativa impacta la liquidez mensual, identifica meses con déficit o superávit
+          y exporta un reporte ejecutivo en PDF.
+        </p>
+      </div>
+      <span class="badge">Creado por Alexander Haro</span>
+    </header>
+
+    <main class="grid-layout">
+      <section class="card controls">
+        <h2>Decisiones y políticas</h2>
+        <p class="muted">Ajusta las variables y observa cómo cambia el flujo de efectivo proyectado.</p>
+
+        <div class="control-group">
+          <label for="scenario">Escenario de liquidez</label>
+          <select id="scenario">
+            <option value="base">Base</option>
+            <option value="optimista">Optimista</option>
+            <option value="pesimista">Pesimista</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="collections">Cobranza al contado (%)</label>
+          <input id="collections" type="range" min="25" max="90" value="55" />
+          <span id="collectionsValue" class="value-pill">55%</span>
+        </div>
+
+        <div class="control-group">
+          <label for="supplierTerm">Pago a proveedores (días)</label>
+          <input id="supplierTerm" type="range" min="15" max="75" value="30" step="15" />
+          <span id="supplierTermValue" class="value-pill">30 días</span>
+        </div>
+
+        <div class="control-group">
+          <label for="marketing">Inversión mensual en marketing (USD)</label>
+          <input id="marketing" type="range" min="800" max="4500" value="2200" step="100" />
+          <span id="marketingValue" class="value-pill">$2,200</span>
+        </div>
+
+        <div class="control-group">
+          <label for="inventory">Compras mensuales de inventario (USD)</label>
+          <input id="inventory" type="range" min="3500" max="13000" value="7200" step="100" />
+          <span id="inventoryValue" class="value-pill">$7,200</span>
+        </div>
+
+        <div class="control-group">
+          <label for="fixedCosts">Costos fijos mensuales (USD)</label>
+          <input id="fixedCosts" type="range" min="2000" max="10000" value="5200" step="100" />
+          <span id="fixedCostsValue" class="value-pill">$5,200</span>
+        </div>
+      </section>
+
+      <section class="card kpis">
+        <h2>Dashboard de ratios y resultados</h2>
+        <div class="kpi-grid">
+          <article>
+            <h3>Utilidad anual estimada</h3>
+            <p id="utilityKpi">$0</p>
+          </article>
+          <article>
+            <h3>Liquidez final proyectada</h3>
+            <p id="cashKpi">$0</p>
+          </article>
+          <article>
+            <h3>Meses con déficit</h3>
+            <p id="deficitKpi">0</p>
+          </article>
+          <article>
+            <h3>Necesidad máx. de financiamiento</h3>
+            <p id="financeKpi">$0</p>
+          </article>
+        </div>
+        <p class="insight" id="insightBox"></p>
+      </section>
+
+      <section class="card chart-card wide">
+        <h2>Utilidad vs Liquidez (diferencia clave)</h2>
+        <canvas id="utilityVsCashChart"></canvas>
+      </section>
+
+      <section class="card chart-card">
+        <h2>Entradas y salidas de caja</h2>
+        <canvas id="inOutChart"></canvas>
+      </section>
+
+      <section class="card chart-card">
+        <h2>Saldo final mensual</h2>
+        <canvas id="balanceChart"></canvas>
+      </section>
+
+      <section class="card table-card wide">
+        <h2>Presupuesto de caja completo</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mes</th>
+                <th>Saldo inicial</th>
+                <th>Entradas (cobros)</th>
+                <th>Salidas (pagos)</th>
+                <th>Utilidad contable</th>
+                <th>Saldo final</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="cashTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card evidence wide">
+        <h2>Generar evidencia en PDF</h2>
+        <p class="muted">Completa los datos para descargar un informe ejecutivo elegante con resultados y recomendaciones.</p>
+        <div class="form-row">
+          <input id="firstName" type="text" placeholder="Nombres" />
+          <input id="lastName" type="text" placeholder="Apellidos" />
+          <button id="pdfBtn">Generar PDF</button>
+        </div>
+        <p id="formHint" class="hint"></p>
+      </section>
+    </main>
+  </body>
+</html>
